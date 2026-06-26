@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "username": "gökçe",
+      "password": "12345",
+      "id": "-80REZVHZok",
+      "balance": 1000
+
+    },
+    {
+      "username": "Gokce",
+      "password": "123456",
+      "id": "7tM17b5GIhk",
+      "balance": 500
+    }
+  ]
+  
+}
