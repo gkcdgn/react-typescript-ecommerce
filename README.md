@@ -1,73 +1,140 @@
-# React + TypeScript + Vite
+# 🛒 React - E-Commerce Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Project Overview
 
-Currently, two official plugins are available:
+GD Ticaret, React.js ve TypeScript kullanılarak geliştirilmiş modern bir e-ticaret uygulamasıdır.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Bu projede kullanıcı yönetimi, ürün listeleme, kategori filtreleme, ürün detay görüntüleme, sepet işlemleri ve sipariş yönetimi gibi temel e-ticaret fonksiyonları geliştirilmiştir.
 
-## React Compiler
+Uygulama içerisinde global state yönetimi için **Redux Toolkit**, kullanıcı arayüzü için **Material UI**, form doğrulama işlemleri için **Formik & Yup**, veri yönetimi için **Axios, REST API ve JSON Server** kullanılmıştır.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+# 📸 Screenshots
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🏠 Home Page - Product Listing
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+<img src="./screenshots/home-page.png" width="800"/>
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Açıklama
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Ana sayfada kullanıcılar ürünleri listeleyebilir, ürün bilgilerini görüntüleyebilir ve ürün detay sayfasına ulaşabilir.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Ürünler API üzerinden dinamik olarak çekilmekte ve Redux Toolkit kullanılarak uygulama genelinde yönetilmektedir.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 🔎 Category Filtering
+
+<img src="./screenshots/category-filter.png" width="800"/>
+
+### Açıklama
+
+Kullanıcılar kategori seçeneklerini kullanarak ürünleri filtreleyebilir.
+
+Kategori değişiklikleri API üzerinden gerçekleştirilerek seçilen kategoriye ait ürünler dinamik olarak listelenmektedir.
+
+---
+
+## 📦 Product Detail Page
+
+<img src="./screenshots/product-detail.png" width="800"/>
+
+### Açıklama
+
+Ürün detay sayfasında;
+
+- Ürün görseli
+- Ürün açıklaması
+- Fiyat bilgisi
+- Ürün miktarı
+
+görüntülenmektedir.
+
+Kullanıcı istediği miktarı seçerek ürünü sepete ekleyebilir.
+
+---
+
+## 🔐 Login & Register Page
+
+<img src="./screenshots/login-register.png" width="800"/>
+
+### Açıklama
+
+Kullanıcı giriş ve kayıt işlemleri geliştirilmiştir.
+
+Form doğrulama işlemleri:
+
+- Formik
+- Yup
+
+kullanılarak gerçekleştirilmiştir.
+
+Kullanıcı bilgileri JSON Server üzerinde saklanmaktadır.
+
+---
+
+## 🛒 Basket Management
+
+<img src="./screenshots/basket.png" width="800"/>
+
+### Açıklama
+
+Redux Toolkit kullanılarak geliştirilen sepet sistemi ile kullanıcılar:
+
+- Ürün ekleyebilir
+- Ürün silebilir
+- Ürün adetlerini değiştirebilir
+- Toplam sipariş tutarını görüntüleyebilir
+
+Ayrıca kullanıcı bakiyesi kontrol edilerek sipariş tamamlama işlemi gerçekleştirilmektedir.
+
+---
+
+# 🚀 Features
+
+- ✅ Product Listing
+- ✅ Product Detail Page
+- ✅ Category Filtering
+- ✅ Product Search
+- ✅ User Registration
+- ✅ User Login / Logout
+- ✅ Basket Management
+- ✅ Order Completion
+- ✅ Balance Control
+- ✅ LocalStorage Data Persistence
+- ✅ Loading Indicator
+- ✅ Toast Notifications
+- ✅ Responsive Design
+
+
+# 🛠 Technologies
+
+### Frontend
+
+- React.js
+- TypeScript
+- Redux Toolkit
+- React Router DOM
+- Material UI
+- Axios
+- Formik
+- Yup
+
+### Backend / API
+
+- JSON Server
+- FakeStore API
+
+### Tools
+
+- Git
+- GitHub
+- Vite
+
+---
+
+# 📂 Folder Structure
+
+src
